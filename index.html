@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       Crystal Creative Agency — Single-file corporate website
+       Pages: Home | About | Services | Portfolio | Contact
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crystal Creative Agency delivers premium branding, web design, and digital strategy. We transform ideas into visual masterpieces with clarity and creativity.">
+  <meta name="keywords" content="creative agency, branding, web design, digital marketing, Crystal Creative Agency">
+  <meta name="author" content="Crystal Creative Agency">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Crystal Creative Agency | Premium Creative Solutions">
+  <meta property="og:description" content="Premium creative solutions powered by clarity, creativity, and futuristic design.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://crystalcreative.agency">
+  <meta name="theme-color" content="#2a7d6e">
+  <title>Crystal Creative Agency | Premium Creative Solutions</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+       ============================================================ */
+    :root {
+      --color-primary: #2a7d6e;
+      --color-primary-dark: #1e5f53;
+      --color-primary-light: #3a9d8c;
+      --color-white: #ffffff;
+      --color-bg: #ffffff;
+      --color-bg-alt: #f7faf9;
+      --color-text: #1a2e2a;
+      --color-text-muted: #5a6e6a;
+      --color-border: #e0ebe8;
+      --color-shadow: rgba(30, 95, 83, 0.08);
+      --color-shadow-lg: rgba(30, 95, 83, 0.15);
+
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-heading: 'Playfair Display', Georgia, serif;
+
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2.5rem;
+      --space-xl: 4rem;
+      --space-2xl: 6rem;
+      --space-3xl: 8rem;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --transition-fast: 0.2s ease;
+      --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+      --header-height: 80px;
+      --max-width: 1200px;
+      --max-width-narrow: 800px;
+    }
+
+    /* ============================================================
+       RESET & BASE STYLES
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--color-primary); text-decoration: none; transition: color var(--transition-fast); }
+    a:hover, a:focus-visible { color: var(--color-primary-dark); }
+    ul { list-style: none; }
+
+    /* Skip link for keyboard users (WCAG) */
+    .skip-link {
+      position: absolute; top: -100%; left: var(--space-sm);
+      background: var(--color-primary-dark); color: var(--color-white);
+      padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm);
+      z-index: 10000; font-weight: 600;
+    }
+    .skip-link:focus { top: var(--space-sm); }
+
+    /* Focus styles for accessibility */
+    :focus-visible {
+      outline: 3px solid var(--color-primary-light);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      line-height: 1.25;
+      color: var(--color-primary-dark);
+    }
+
+    h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    h3 { font-size: clamp(1.3rem, 2.5vw, 1.6rem); }
+
+    p { color: var(--color-text-muted); }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    .section {
+      padding: var(--space-2xl) 0;
+    }
+
+    .section--alt { background: var(--color-bg-alt); }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title { margin-bottom: var(--space-md); }
+
+    .section-desc {
+      max-width: 600px;
+      font-size: 1.05rem;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.85rem 1.8rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 2px solid transparent;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-decoration: none;
+    }
+
+    .btn--primary {
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-color: var(--color-primary);
+    }
+    .btn--primary:hover, .btn--primary:focus-visible {
+      background: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
+      color: var(--color-white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--color-shadow-lg);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--color-primary-dark);
+      border-color: var(--color-primary);
+    }
+    .btn--outline:hover, .btn--outline:focus-visible {
+      background: var(--color-primary);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       HEADER & NAVIGATION
+       ============================================================ */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 1000;
+      transition: box-shadow var(--transition-base);
+    }
+
+    .header--scrolled { box-shadow: 0 4px 20px var(--color-shadow); }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      text-decoration: none;
+    }
+    .logo i { color: var(--color-primary); font-size: 1.5rem; }
+    .logo:hover, .logo:focus-visible { color: var(--color-primary); }
+
+    .nav__list {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .nav__link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--color-text);
+      position: relative;
+      padding: var(--space-xs) 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--color-primary);
+      transition: width var(--transition-base);
+    }
+    .nav__link:hover, .nav__link:focus-visible,
+    .nav__link--active { color: var(--color-primary); }
+    .nav__link:hover::after, .nav__link:focus-visible::after,
+    .nav__link--active::after { width: 100%; }
+
+    /* Hamburger menu button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px; height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+    }
+    .hamburger__bar {
+      display: block;
+      width: 100%; height: 2px;
+      background: var(--color-primary-dark);
+      border-radius: 2px;
+      transition: all var(--transition-base);
+    }
+    .hamburger--open .hamburger__bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger--open .hamburger__bar:nth-child(2) { opacity: 0; }
+    .hamburger--open .hamburger__bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ============================================================
+       PAGE ROUTING
+       ============================================================ */
+    .page {
+      display: none;
+      padding-top: var(--header-height);
+      min-height: 100vh;
+      animation: pageIn 0.5s ease;
+    }
+    .page--active { display: block; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       HERO — Split layout
+       ============================================================ */
+    .hero {
+      position: relative;
+      padding: var(--space-2xl) 0 var(--space-3xl);
+      overflow: hidden;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    .hero__content { position: relative; z-index: 2; }
+
+    .hero__tagline {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .hero__image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 20px 60px var(--color-shadow-lg);
+    }
+
+    .hero__image {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 8s ease;
+    }
+    .hero:hover .hero__image { transform: scale(1.05); }
+
+    /* Parallax decorative layers */
+    .parallax-layer {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .parallax-layer--1 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(42,125,110,0.12) 0%, transparent 70%);
+      top: 10%; right: -5%;
+    }
+    .parallax-layer--2 {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(30,95,83,0.08) 0%, transparent 70%);
+      bottom: 15%; left: 5%;
+    }
+    .parallax-layer--3 {
+      width: 120px; height: 120px;
+      border: 2px solid rgba(42,125,110,0.15);
+      top: 30%; left: 40%;
+    }
+
+    /* ============================================================
+       ALTERNATING CONTENT SECTIONS
+       ============================================================ */
+    .alt-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .alt-section--reverse .alt-section__image { order: -1; }
+
+    .alt-section__image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 12px 40px var(--color-shadow);
+    }
+    .alt-section__image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    .alt-section:hover .alt-section__image img { transform: scale(1.04); }
+
+    .alt-section__content h3 { margin-bottom: var(--space-sm); }
+    .alt-section__content p { margin-bottom: var(--space-md); }
+
+    /* ============================================================
+       CARDS, STATS, SERVICES GRID
+       ============================================================ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      transition: all var(--transition-base);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px var(--color-shadow);
+      border-color: var(--color-primary-light);
+    }
+    .card__icon {
+      width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(42,125,110,0.1);
+      color: var(--color-primary);
+      border-radius: var(--radius-md);
+      font-size: 1.3rem;
+      margin-bottom: var(--space-md);
+    }
+    .card h3 { margin-bottom: var(--space-xs); font-family: var(--font-body); font-size: 1.15rem; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      text-align: center;
+    }
+    .stat__number {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+    .stat__label {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      margin-top: var(--space-xs);
+    }
+
+    /* ============================================================
+       TESTIMONIAL CAROUSEL
+       ============================================================ */
+    .carousel {
+      position: relative;
+      max-width: var(--max-width-narrow);
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .carousel__track {
+      display: flex;
+      transition: transform var(--transition-slow);
+    }
+    .carousel__slide {
+      min-width: 100%;
+      padding: var(--space-lg);
+      text-align: center;
+    }
+    .carousel__quote {
+      font-family: var(--font-heading);
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--color-text);
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: var(--space-md);
+    }
+    .carousel__author { font-weight: 600; color: var(--color-primary-dark); }
+    .carousel__role { font-size: 0.9rem; color: var(--color-text-muted); }
+
+    .carousel__controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .carousel__btn {
+      width: 44px; height: 44px;
+      border: 2px solid var(--color-border);
+      background: var(--color-white);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary-dark);
+      transition: all var(--transition-fast);
+    }
+    .carousel__btn:hover, .carousel__btn:focus-visible {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-white);
+    }
+    .carousel__dots { display: flex; gap: 8px; }
+    .carousel__dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: var(--color-border);
+      cursor: pointer;
+      padding: 0;
+      transition: all var(--transition-fast);
+    }
+    .carousel__dot--active {
+      background: var(--color-primary);
+      transform: scale(1.3);
+    }
+
+    /* ============================================================
+       PORTFOLIO GRID
+       ============================================================ */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+    .portfolio-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .portfolio-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    .portfolio-item:hover img { transform: scale(1.08); }
+    .portfolio-item__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(30,95,83,0.85) 0%, transparent 60%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--space-md);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .portfolio-item:hover .portfolio-item__overlay,
+    .portfolio-item:focus-within .portfolio-item__overlay { opacity: 1; }
+    .portfolio-item__overlay h3 { color: var(--color-white); font-size: 1.1rem; }
+    .portfolio-item__overlay p { color: rgba(255,255,255,0.8); font-size: 0.85rem; }
+
+    /* ============================================================
+       TEAM GRID
+       ============================================================ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+    }
+    .team-card { text-align: center; }
+    .team-card__photo {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto var(--space-md);
+      border: 3px solid var(--color-border);
+      transition: border-color var(--transition-base);
+    }
+    .team-card:hover .team-card__photo { border-color: var(--color-primary); }
+    .team-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+    .team-card h3 { font-family: var(--font-body); font-size: 1.05rem; margin-bottom: 4px; }
+    .team-card__role { font-size: 0.85rem; color: var(--color-primary); font-weight: 500; }
+
+    /* ============================================================
+       CONTACT FORM
+       ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--space-xl);
+    }
+    .contact-info__item {
+      display: flex;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .contact-info__icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(42,125,110,0.1);
+      color: var(--color-primary);
+      border-radius: var(--radius-md);
+      font-size: 1.1rem;
+    }
+    .contact-info__item h3 { font-family: var(--font-body); font-size: 1rem; margin-bottom: 4px; }
+
+    .form-group { margin-bottom: var(--space-md); }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--color-text);
+    }
+    .form-group label .required { color: #c0392b; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--color-text);
+      background: var(--color-white);
+      transition: border-color var(--transition-fast);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+    .form-group input.error,
+    .form-group textarea.error,
+    .form-group select.error { border-color: #c0392b; }
+    .form-error {
+      font-size: 0.8rem;
+      color: #c0392b;
+      margin-top: 4px;
+      display: none;
+    }
+    .form-error--visible { display: block; }
+    .form-success {
+      display: none;
+      padding: var(--space-md);
+      background: rgba(42,125,110,0.1);
+      border: 1px solid var(--color-primary);
+      border-radius: var(--radius-sm);
+      color: var(--color-primary-dark);
+      font-weight: 500;
+      margin-top: var(--space-md);
+    }
+    .form-success--visible { display: block; }
+
+    /* ============================================================
+       FAQ ACCORDION
+       ============================================================ */
+    .faq-list { max-width: var(--max-width-narrow); margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--color-border);
+    }
+    .faq-item__question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-align: left;
+      transition: color var(--transition-fast);
+    }
+    .faq-item__question:hover, .faq-item__question:focus-visible { color: var(--color-primary); }
+    .faq-item__icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--color-border);
+      border-radius: 50%;
+      font-size: 0.75rem;
+      color: var(--color-primary);
+      transition: transform var(--transition-base);
+    }
+    .faq-item--open .faq-item__icon { transform: rotate(45deg); background: var(--color-primary); color: var(--color-white); border-color: var(--color-primary); }
+    .faq-item__answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-slow), padding var(--transition-slow);
+    }
+    .faq-item--open .faq-item__answer {
+      max-height: 300px;
+      padding-bottom: var(--space-md);
+    }
+    .faq-item__answer p { font-size: 0.95rem; }
+
+    /* ============================================================
+       CTA BANNER
+       ============================================================ */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--color-white);
+    }
+    .cta-banner h2 { color: var(--color-white); margin-bottom: var(--space-sm); }
+    .cta-banner p { color: rgba(255,255,255,0.85); margin-bottom: var(--space-lg); max-width: 500px; margin-left: auto; margin-right: auto; }
+    .cta-banner .btn--primary {
+      background: var(--color-white);
+      color: var(--color-primary-dark);
+      border-color: var(--color-white);
+    }
+    .cta-banner .btn--primary:hover {
+      background: transparent;
+      color: var(--color-white);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--color-primary-dark);
+      color: rgba(255,255,255,0.8);
+      padding: var(--space-xl) 0 var(--space-md);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    .footer .logo { color: var(--color-white); margin-bottom: var(--space-md); }
+    .footer .logo i { color: var(--color-primary-light); }
+    .footer__desc { font-size: 0.9rem; line-height: 1.7; margin-bottom: var(--space-md); }
+    .footer h4 {
+      color: var(--color-white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .footer__links li { margin-bottom: var(--space-xs); }
+    .footer__links a {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      transition: color var(--transition-fast);
+      background: none; border: none; cursor: pointer;
+      font-family: var(--font-body);
+    }
+    .footer__links a:hover, .footer__links a:focus-visible { color: var(--color-white); }
+
+    .social-links { display: flex; gap: var(--space-sm); }
+    .social-links a {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      color: var(--color-white);
+      font-size: 1rem;
+      transition: all var(--transition-fast);
+    }
+    .social-links a:hover, .social-links a:focus-visible {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary-light);
+      color: var(--color-white);
+      transform: translateY(-3px);
+    }
+
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    /* ============================================================
+       BACK TO TOP
+       ============================================================ */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 48px; height: 48px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 16px var(--color-shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all var(--transition-base);
+      z-index: 999;
+    }
+    .back-to-top--visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .back-to-top:hover, .back-to-top:focus-visible {
+      background: var(--color-primary-dark);
+      transform: translateY(-4px);
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS (fade-in)
+       ============================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in--visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in--delay-1 { transition-delay: 0.1s; }
+    .fade-in--delay-2 { transition-delay: 0.2s; }
+    .fade-in--delay-3 { transition-delay: 0.3s; }
+
+    /* ============================================================
+       PAGE HERO (inner pages)
+       ============================================================ */
+    .page-hero {
+      background: var(--color-bg-alt);
+      padding: var(--space-xl) 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero h1 { margin-bottom: var(--space-sm); }
+    .page-hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+    .breadcrumb {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-size: 0.85rem;
+      margin-bottom: var(--space-md);
+      color: var(--color-text-muted);
+    }
+    .breadcrumb a { color: var(--color-primary); }
+    .breadcrumb span { color: var(--color-text-muted); }
+
+    /* ============================================================
+       PROCESS STEPS
+       ============================================================ */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      counter-reset: step;
+    }
+    .process-step {
+      text-align: center;
+      position: relative;
+      counter-increment: step;
+    }
+    .process-step::before {
+      content: counter(step, decimal-leading-zero);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px; height: 56px;
+      margin: 0 auto var(--space-md);
+      background: rgba(42,125,110,0.1);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 50%;
+      transition: all var(--transition-base);
+    }
+    .process-step:hover::before {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+    .process-step h3 { font-family: var(--font-body); font-size: 1rem; margin-bottom: var(--space-xs); }
+
+    /* ============================================================
+       MOBILE NAV OVERLAY
+       ============================================================ */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 998;
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .nav-overlay--visible { display: block; opacity: 1; }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .cards-grid, .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --space-2xl: 4rem;
+        --space-3xl: 5rem;
+        --header-height: 70px;
+      }
+
+      .hamburger { display: flex; }
+
+      .nav {
+        position: fixed;
+        top: var(--header-height);
+        right: -100%;
+        width: min(320px, 85vw);
+        height: calc(100vh - var(--header-height));
+        background: var(--color-white);
+        border-left: 1px solid var(--color-border);
+        padding: var(--space-lg);
+        transition: right var(--transition-base);
+        z-index: 999;
+        overflow-y: auto;
+      }
+      .nav--open { right: 0; }
+      .nav__list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+      }
+      .nav__link {
+        display: block;
+        width: 100%;
+        padding: var(--space-md) 0;
+        font-size: 1.1rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .hero__grid,
+      .alt-section,
+      .contact-grid { grid-template-columns: 1fr; }
+      .alt-section--reverse .alt-section__image { order: 0; }
+
+      .hero { padding: var(--space-xl) 0 var(--space-2xl); }
+      .hero__image-wrap { max-width: 500px; margin: 0 auto; }
+
+      .cards-grid, .portfolio-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; text-align: center; }
+
+      .cta-banner { padding: var(--space-lg); }
+      .back-to-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+    }
+
+    @media (max-width: 480px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .stats-grid, .process-grid { grid-template-columns: 1fr; }
+      .hero__actions { flex-direction: column; }
+      .hero__actions .btn { width: 100%; justify-content: center; }
+    }
+
+    /* Reduced motion preference (WCAG) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      .fade-in { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip navigation link for screen readers -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Site Header -->
+  <header class="header" id="header" role="banner">
+    <div class="header__inner">
+      <a href="#home" class="logo" data-page="home" aria-label="Crystal Creative Agency — Home">
+        <i class="fas fa-gem" aria-hidden="true"></i>
+        Crystal Creative
+      </a>
+
+      <!-- Mobile hamburger toggle -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav__list">
+          <li><button class="nav__link nav__link--active" data-page="home">Home</button></li>
+          <li><button class="nav__link" data-page="about">About</button></li>
+          <li><button class="nav__link" data-page="services">Services</button></li>
+          <li><button class="nav__link" data-page="portfolio">Portfolio</button></li>
+          <li><button class="nav__link" data-page="contact">Contact</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile nav overlay -->
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+  <main id="main-content">
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page page--active" id="page-home" data-page="home" role="region" aria-label="Home page">
+
+      <!-- Split Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="parallax-layer parallax-layer--1" data-parallax="0.3" aria-hidden="true"></div>
+        <div class="parallax-layer parallax-layer--2" data-parallax="0.15" aria-hidden="true"></div>
+        <div class="parallax-layer parallax-layer--3" data-parallax="0.5" aria-hidden="true"></div>
+
+        <div class="hero__grid">
+          <div class="hero__content fade-in">
+            <span class="section-label">Welcome to Crystal Creative</span>
+            <h1 id="hero-heading">Where Vision Meets <br>Visual Excellence</h1>
+            <p class="hero__tagline">Premium creative solutions powered by a vision of clarity, creativity, and futuristic design. We transform ideas into visual masterpieces.</p>
+            <div class="hero__actions">
+              <button class="btn btn--primary" data-page="contact">Start Your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+              <button class="btn btn--outline" data-page="portfolio">View Our Work</button>
+            </div>
+          </div>
+          <div class="hero__image-wrap fade-in fade-in--delay-1">
+            <img class="hero__image" src="https://picsum.photos/seed/crystal-hero/800/600" alt="Creative team collaborating on a branding project in a modern studio" width="800" height="600" loading="eager">
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Preview -->
+      <section class="section" aria-labelledby="home-services-heading">
+        <div class="container">
+          <div class="fade-in" style="text-align:center; max-width:700px; margin:0 auto var(--space-xl);">
+            <span class="section-label">What We Do</span>
+            <h2 id="home-services-heading" class="section-title">Crafting Brands That Inspire</h2>
+            <p class="section-desc" style="margin:0 auto;">From strategy to execution, we deliver end-to-end creative solutions that elevate your brand and connect with your audience on a deeper level.</p>
+          </div>
+          <div class="cards-grid">
+            <article class="card fade-in">
+              <div class="card__icon" aria-hidden="true"><i class="fas fa-palette"></i></div>
+              <h3>Brand Identity</h3>
+              <p>Distinctive logos, color systems, and brand guidelines that communicate your values with clarity and confidence.</p>
+            </article>
+            <article class="card fade-in fade-in--delay-1">
+              <div class="card__icon" aria-hidden="true"><i class="fas fa-laptop-code"></i></div>
+              <h3>Web Design</h3>
+              <p>Responsive, accessible websites built for performance — designed to convert visitors into loyal customers.</p>
+            </article>
+            <article class="card fade-in fade-in--delay-2">
+              <div class="card__icon" aria-hidden="true"><i class="fas fa-bullhorn"></i></div>
+              <h3>Digital Marketing</h3>
+              <p>Data-driven campaigns across social, search, and email that amplify your reach and drive measurable growth.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alternating Section -->
+      <section class="section section--alt" aria-labelledby="home-approach-heading">
+        <div class="container">
+          <div class="alt-section fade-in">
+            <div class="alt-section__content">
+              <span class="section-label">Our Approach</span>
+              <h2 id="home-approach-heading">Strategy Before Pixels</h2>
+              <p>Every great design starts with understanding. We dive deep into your business goals, audience insights, and competitive landscape before a single concept is sketched.</p>
+              <p>Our collaborative process ensures that every deliverable is purposeful, on-brand, and built to perform — not just look beautiful.</p>
+              <button class="btn btn--primary" data-page="about">Learn About Us</button>
+            </div>
+            <div class="alt-section__image">
+              <img src="https://picsum.photos/seed/crystal-strategy/700/525" alt="Design strategy workshop with sticky notes and wireframes on a whiteboard" width="700" height="525" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="section" aria-label="Company statistics">
+        <div class="container">
+          <div class="stats-grid fade-in">
+            <div class="stat"><div class="stat__number">150+</div><div class="stat__label">Projects Delivered</div></div>
+            <div class="stat"><div class="stat__number">12</div><div class="stat__label">Years of Experience</div></div>
+            <div class="stat"><div class="stat__number">98%</div><div class="stat__label">Client Satisfaction</div></div>
+            <div class="stat"><div class="stat__number">35</div><div class="stat__label">Industry Awards</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonial Carousel -->
+      <section class="section section--alt" aria-labelledby="testimonials-heading">
+        <div class="container">
+          <div style="text-align:center; margin-bottom:var(--space-xl);" class="fade-in">
+            <span class="section-label">Testimonials</span>
+            <h2 id="testimonials-heading" class="section-title">Trusted by Industry Leaders</h2>
+          </div>
+          <div class="carousel fade-in" id="testimonial-carousel" aria-roledescription="carousel" aria-label="Client testimonials">
+            <div class="carousel__track" id="carousel-track">
+              <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                <p class="carousel__quote">"Crystal Creative transformed our brand from forgettable to unforgettable. Their strategic approach and attention to detail exceeded every expectation we had."</p>
+                <p class="carousel__author">Sarah Mitchell</p>
+                <p class="carousel__role">CEO, Horizon Technologies</p>
+              </div>
+              <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                <p class="carousel__quote">"The website they built for us increased our conversion rate by 47% in the first quarter. Professional, responsive, and genuinely invested in our success."</p>
+                <p class="carousel__author">James Okonkwo</p>
+                <p class="carousel__role">Founder, Verde Organics</p>
+              </div>
+              <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                <p class="carousel__quote">"Working with Crystal felt like having an in-house creative team. They understood our vision immediately and delivered work that truly stands out."</p>
+                <p class="carousel__author">Elena Vasquez</p>
+                <p class="carousel__role">Marketing Director, Lumina Health</p>
+              </div>
+              <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                <p class="carousel__quote">"From rebranding to digital campaigns, Crystal Creative has been our go-to partner for three years running. Consistently exceptional quality."</p>
+                <p class="carousel__author">David Chen</p>
+                <p class="carousel__role">VP of Brand, Atlas Financial</p>
+              </div>
+            </div>
+            <div class="carousel__controls">
+              <button class="carousel__btn" id="carousel-prev" aria-label="Previous testimonial"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+              <div class="carousel__dots" id="carousel-dots" role="tablist" aria-label="Testimonial slides"></div>
+              <button class="carousel__btn" id="carousel-next" aria-label="Next testimonial"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section" aria-label="Call to action">
+        <div class="container fade-in">
+          <div class="cta-banner">
+            <h2>Ready to Elevate Your Brand?</h2>
+            <p>Let's discuss how Crystal Creative can bring clarity and creativity to your next project.</p>
+            <button class="btn btn--primary" data-page="contact">Get in Touch <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <div class="page" id="page-about" data-page="about" role="region" aria-label="About page">
+      <section class="page-hero" aria-labelledby="about-heading">
+        <div class="parallax-layer parallax-layer--1" data-parallax="0.2" aria-hidden="true"></div>
+        <div class="container fade-in">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="#home" data-page="home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>About</span>
+          </nav>
+          <h1 id="about-heading">About Crystal Creative</h1>
+          <p>Everything you might want to ask — and everything you need to know about the team behind your next great brand.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="story-heading">
+        <div class="container">
+          <div class="alt-section fade-in">
+            <div class="alt-section__content">
+              <span class="section-label">Our Story</span>
+              <h2 id="story-heading">Born from a Belief in Clarity</h2>
+              <p>Founded in 2014, Crystal Creative Agency began with a simple conviction: great design should be as clear as it is beautiful. What started as a two-person studio in Portland has grown into a full-service creative agency trusted by startups and Fortune 500 companies alike.</p>
+              <p>We named ourselves "Crystal" because we believe the best creative work cuts through noise — refracting complex ideas into focused, compelling visual experiences that resonate.</p>
+            </div>
+            <div class="alt-section__image">
+              <img src="https://picsum.photos/seed/crystal-studio/700/525" alt="Crystal Creative Agency studio workspace with designers at work" width="700" height="525" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="mission-heading">
+        <div class="container">
+          <div class="alt-section alt-section--reverse fade-in">
+            <div class="alt-section__content">
+              <span class="section-label">Mission &amp; Vision</span>
+              <h2 id="mission-heading">Purpose-Driven Creativity</h2>
+              <p><strong style="color:var(--color-primary-dark);">Our Mission:</strong> To empower businesses with creative solutions that are strategic, accessible, and built to last — helping brands communicate with authenticity and impact.</p>
+              <p><strong style="color:var(--color-primary-dark);">Our Vision:</strong> To be the most trusted creative partner for forward-thinking companies worldwide, setting the standard for clarity in design.</p>
+            </div>
+            <div class="alt-section__image">
+              <img src="https://picsum.photos/seed/crystal-mission/700/525" alt="Team brainstorming session with mood boards and design references" width="700" height="525" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="values-heading">
+        <div class="container">
+          <div style="text-align:center; margin-bottom:var(--space-xl);" class="fade-in">
+            <span class="section-label">Our Values</span>
+            <h2 id="values-heading" class="section-title">What Guides Every Project</h2>
+          </div>
+          <div class="cards-grid">
+            <article class="card fade-in">
+              <div class="card__icon" aria-hidden="true"><i class="fas fa-eye"></i></div>
+              <h3>Clarity</h3>
+              <p>We strip away the unnecessary to reveal what truly matters — ensuring every design decision serves a purpose.</p>
+            </article>
+            <article class="card fade-in fade-in--delay-1">
+              <div class="card__icon" aria-hidden="true"><i class="fas fa-lightbulb"></i></div>
+              <h3>Creativity</h3>
+              <p>We push boundaries while staying grounded in strategy, delivering work that is both innovative and effective.</p>
+            </article>
+            <article class="card fade-in fade-in--delay-2">
+              <div class="card__icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+              <h3>Integrity</h3>
+              <p>Transparent communication, honest timelines, and deliverables that exceed promises — every single time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="team-heading">
+        <div class="container">
+          <div style="text-align:center; margin-bottom:var(--space-xl);" class="fade-in">
+            <span class="section-label">Our Team</span>
+            <h2 id="team-heading" class="section-title">The People Behind the Work</h2>
+            <p class="section-desc" style="margin:0 auto;">A diverse team of strategists, designers, and developers united by a passion for exceptional creative work.</p>
+          </div>
+          <div class="team-grid">
+            <article class="team-card fade-in">
+              <div class="team-card__photo"><img src="https://picsum.photos/seed/team-alex/280/280" alt="Alexandra Reed, Creative Director" width="280" height="280" loading="lazy"></div>
+              <h3>Alexandra Reed</h3>
+              <p class="team-card__role">Creative Director</p>
+            </article>
+            <article class="team-card fade-in fade-in--delay-1">
+              <div class="team-card__photo"><img src="https://picsum.photos/seed/team-marcus/280/280" alt="Marcus Chen, Lead Designer" width="280" height="280" loading="lazy"></div>
+              <h3>Marcus Chen</h3>
+              <p class="team-card__role">Lead Designer</p>
+            </article>
+            <article class="team-card fade-in fade-in--delay-2">
+              <div class="team-card__photo"><img src="https://picsum.photos/seed/team-priya/280/280" alt="Priya Sharma, Strategy Lead" width="280" height="280" loading="lazy"></div>
+              <h3>Priya Sharma</h3>
+              <p class="team-card__role">Strategy Lead</p>
+            </article>
+            <article class="team-card fade-in fade-in--delay-3">
+              <div class="team-card__photo"><img src="https://picsum.photos/seed/team-jordan/280/280" alt="Jordan Blake, Development Lead" width="280" height="280" loading="lazy"></div>
+              <h3>Jordan Blake</h3>
+              <p class="team-card__role">Development Lead</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SERVICES PAGE ==================== -->
+    <div class="page" id="page-services" data-page="services" role="region" aria-label="Services page">
+      <section class="page-hero" aria-labelledby="services-heading">
+        <div class="parallax-layer parallax-layer--2" data-parallax="0.2" aria-hidden="true"></div>
+        <div class="container fade-in">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="#home" data-page="home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Services</span>
+          </nav>
+          <h1 id="services-heading">Our Services</h1>
+          <p>Comprehensive creative solutions tailored to your business goals — from brand foundations to digital experiences.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="services-list-heading">
+        <div class="container">
+          <div class="alt-section fade-in">
+            <div class="alt-section__content">
+              <span class="section-label">Branding</span>
+              <h2 id="services-list-heading">Brand Identity &amp; Strategy</h2>
+              <p>We build brands from the ground up — or revitalize existing ones. Our branding packages include logo design, typography systems, color palettes, brand voice guidelines, and comprehensive brand books.</p>
+              <ul style="margin-bottom:var(--space-md);">
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>Logo &amp; visual identity design</li>
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>Brand strategy &amp; positioning</li>
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>Brand guidelines &amp; asset libraries</li>
+              </ul>
+            </div>
+            <div class="alt-section__image">
+              <img src="https://picsum.photos/seed/crystal-branding/700/525" alt="Brand identity design materials including logos and color swatches" width="700" height="525" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container">
+          <div class="alt-section alt-section--reverse fade-in">
+            <div class="alt-section__content">
+              <span class="section-label">Digital</span>
+              <h2>Web Design &amp; Development</h2>
+              <p>Beautiful, fast, and accessible websites that work flawlessly across every device. We design with conversion in mind and build with modern, maintainable code.</p>
+              <ul style="margin-bottom:var(--space-md);">
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>UI/UX design &amp; prototyping</li>
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>Responsive front-end development</li>
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>CMS integration &amp; training</li>
+              </ul>
+            </div>
+            <div class="alt-section__image">
+              <img src="https://picsum.photos/seed/crystal-web/700/525" alt="Web design mockups displayed on laptop and mobile devices" width="700" height="525" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="alt-section fade-in">
+            <div class="alt-section__content">
+              <span class="section-label">Marketing</span>
+              <h2>Digital Marketing &amp; Content</h2>
+              <p>Strategic campaigns that connect your brand with the right audience. We combine creative storytelling with data analytics to maximize your marketing ROI.</p>
+              <ul style="margin-bottom:var(--space-md);">
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>Social media strategy &amp; management</li>
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>Content creation &amp; copywriting</li>
+                <li style="padding:6px 0; color:var(--color-text-muted);"><i class="fas fa-check" style="color:var(--color-primary); margin-right:8px;" aria-hidden="true"></i>SEO &amp; paid advertising</li>
+              </ul>
+            </div>
+            <div class="alt-section__image">
+              <img src="https://picsum.photos/seed/crystal-marketing/700/525" alt="Digital marketing analytics dashboard on a computer screen" width="700" height="525" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="process-heading">
+        <div class="container">
+          <div style="text-align:center; margin-bottom:var(--space-xl);" class="fade-in">
+            <span class="section-label">How We Work</span>
+            <h2 id="process-heading" class="section-title">Our Proven Process</h2>
+          </div>
+          <div class="process-grid fade-in">
+            <div class="process-step"><h3>Discover</h3><p>We learn your business, audience, and goals through research and workshops.</p></div>
+            <div class="process-step"><h3>Define</h3><p>We establish strategy, creative direction, and project milestones together.</p></div>
+            <div class="process-step"><h3>Design</h3><p>We craft concepts, iterate with your feedback, and refine every detail.</p></div>
+            <div class="process-step"><h3>Deliver</h3><p>We launch, measure, and support — ensuring lasting impact for your brand.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PORTFOLIO PAGE ==================== -->
+    <div class="page" id="page-portfolio" data-page="portfolio" role="region" aria-label="Portfolio page">
+      <section class="page-hero" aria-labelledby="portfolio-heading">
+        <div class="parallax-layer parallax-layer--1" data-parallax="0.25" aria-hidden="true"></div>
+        <div class="container fade-in">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="#home" data-page="home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Portfolio</span>
+          </nav>
+          <h1 id="portfolio-heading">Our Portfolio</h1>
+          <p>A curated selection of projects that showcase our commitment to clarity, creativity, and results-driven design.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="featured-work-heading">
+        <div class="container">
+          <div style="text-align:center; margin-bottom:var(--space-xl);" class="fade-in">
+            <span class="section-label">Featured Work</span>
+            <h2 id="featured-work-heading" class="section-title">Projects We're Proud Of</h2>
+          </div>
+          <div class="portfolio-grid">
+            <article class="portfolio-item fade-in" tabindex="0">
+              <img src="https://picsum.photos/seed/portfolio-horizon/600/450" alt="Horizon Technologies rebrand project" width="600" height="450" loading="lazy">
+              <div class="portfolio-item__overlay"><h3>Horizon Technologies</h3><p>Full brand identity &amp; website redesign</p></div>
+            </article>
+            <article class="portfolio-item fade-in fade-in--delay-1" tabindex="0">
+              <img src="https://picsum.photos/seed/portfolio-verde/600/450" alt="Verde Organics e-commerce platform" width="600" height="450" loading="lazy">
+              <div class="portfolio-item__overlay"><h3>Verde Organics</h3><p>E-commerce platform &amp; packaging design</p></div>
+            </article>
+            <article class="portfolio-item fade-in fade-in--delay-2" tabindex="0">
+              <img src="https://picsum.photos/seed/portfolio-lumina/600/450" alt="Lumina Health app interface design" width="600" height="450" loading="lazy">
+              <div class="portfolio-item__overlay"><h3>Lumina Health</h3><p>Mobile app UI &amp; marketing campaign</p></div>
+            </article>
+            <article class="portfolio-item fade-in" tabindex="0">
+              <img src="https://picsum.photos/seed/portfolio-atlas/600/450" alt="Atlas Financial corporate website" width="600" height="450" loading="lazy">
+              <div class="portfolio-item__overlay"><h3>Atlas Financial</h3><p>Corporate website &amp; investor portal</p></div>
+            </article>
+            <article class="portfolio-item fade-in fade-in--delay-1" tabindex="0">
+              <img src="https://picsum.photos/seed/portfolio-northstar/600/450" alt="Northstar Coffee brand launch" width="600" height="450" loading="lazy">
+              <div class="portfolio-item__overlay"><h3>Northstar Coffee</h3><p>Brand launch &amp; retail experience</p></div>
+            </article>
+            <article class="portfolio-item fade-in fade-in--delay-2" tabindex="0">
+              <img src="https://picsum.photos/seed/portfolio-pulse/600/450" alt="Pulse Fitness digital campaign" width="600" height="450" loading="lazy">
+              <div class="portfolio-item__overlay"><h3>Pulse Fitness</h3><p>Digital campaign &amp; social strategy</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="case-study-heading">
+        <div class="container">
+          <div class="alt-section fade-in">
+            <div class="alt-section__content">
+              <span class="section-label">Case Study</span>
+              <h2 id="case-study-heading">Horizon Technologies Rebrand</h2>
+              <p>When Horizon Technologies approached us, they were a capable B2B software company with an outdated visual identity that no longer reflected their innovation. Within 14 weeks, we delivered a complete rebrand that increased their inbound leads by 62%.</p>
+              <p>Our solution included a new logo system, comprehensive brand guidelines, a redesigned website, and a launch campaign across LinkedIn and industry publications.</p>
+            </div>
+            <div class="alt-section__image">
+              <img src="https://picsum.photos/seed/case-study-horizon/700/525" alt="Before and after comparison of Horizon Technologies brand redesign" width="700" height="525" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Call to action">
+        <div class="container fade-in">
+          <div class="cta-banner">
+            <h2>Have a Project in Mind?</h2>
+            <p>We'd love to hear about your vision and explore how we can bring it to life.</p>
+            <button class="btn btn--primary" data-page="contact">Start a Conversation</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div class="page" id="page-contact" data-page="contact" role="region" aria-label="Contact page">
+      <section class="page-hero" aria-labelledby="contact-heading">
+        <div class="parallax-layer parallax-layer--3" data-parallax="0.2" aria-hidden="true"></div>
+        <div class="container fade-in">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="#home" data-page="home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Contact</span>
+          </nav>
+          <h1 id="contact-heading">Get in Touch</h1>
+          <p>Ready to start your next project? Fill out the form below or reach us directly — we typically respond within one business day.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="contact-form-heading">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="fade-in">
+              <h2 id="contact-form-heading" style="margin-bottom:var(--space-lg);">Contact Information</h2>
+              <div class="contact-info__item">
+                <div class="contact-info__icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
+                <div><h3>Office</h3><p>2847 Crystal Avenue, Suite 400<br>Portland, OR 97201</p></div>
+              </div>
+              <div class="contact-info__item">
+                <div class="contact-info__icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
+                <div><h3>Email</h3><p><a href="mailto:hello@crystalcreative.agency">hello@crystalcreative.agency</a></p></div>
+              </div>
+              <div class="contact-info__item">
+                <div class="contact-info__icon" aria-hidden="true"><i class="fas fa-phone"></i></div>
+                <div><h3>Phone</h3><p><a href="tel:+15035550142">(503) 555-0142</a></p></div>
+              </div>
+              <div class="contact-info__item">
+                <div class="contact-info__icon" aria-hidden="true"><i class="fas fa-clock"></i></div>
+                <div><h3>Business Hours</h3><p>Monday – Friday: 9:00 AM – 6:00 PM PST</p></div>
+              </div>
+              <div class="social-links" style="margin-top:var(--space-md);">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Dribbble"><i class="fab fa-dribbble" aria-hidden="true"></i></a>
+              </div>
+            </div>
+
+            <!-- Contact Form with Validation -->
+            <div class="fade-in fade-in--delay-1">
+              <form id="contact-form" novalidate aria-label="Contact form">
+                <div class="form-group">
+                  <label for="name">Full Name <span class="required" aria-label="required">*</span></label>
+                  <input type="text" id="name" name="name" required autocomplete="name" placeholder="Jane Smith" aria-describedby="name-error">
+                  <span class="form-error" id="name-error" role="alert">Please enter your full name.</span>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address <span class="required" aria-label="required">*</span></label>
+                  <input type="email" id="email" name="email" required autocomplete="email" placeholder="jane@company.com" aria-describedby="email-error">
+                  <span class="form-error" id="email-error" role="alert">Please enter a valid email address.</span>
+                </div>
+                <div class="form-group">
+                  <label for="service">Service Interested In</label>
+                  <select id="service" name="service">
+                    <option value="">Select a service...</option>
+                    <option value="branding">Brand Identity &amp; Strategy</option>
+                    <option value="web">Web Design &amp; Development</option>
+                    <option value="marketing">Digital Marketing</option>
+                    <option value="other">Other / Not Sure</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="message">Your Message <span class="required" aria-label="required">*</span></label>
+                  <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project, timeline, and goals..." aria-describedby="message-error"></textarea>
+                  <span class="form-error" id="message-error" role="alert">Please enter a message (at least 10 characters).</span>
+                </div>
+                <button type="submit" class="btn btn--primary">Send Message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+                <div class="form-success" id="form-success" role="status">Thank you! Your message has been sent successfully. We'll be in touch soon.</div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section section--alt" aria-labelledby="faq-heading">
+        <div class="container">
+          <div style="text-align:center; margin-bottom:var(--space-xl);" class="fade-in">
+            <span class="section-label">FAQ</span>
+            <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+            <p class="section-desc" style="margin:0 auto;">Everything you might want to ask before starting a project with us.</p>
+          </div>
+          <div class="faq-list fade-in" id="faq-list">
+            <div class="faq-item">
+              <button class="faq-item__question" aria-expanded="false">
+                What is your typical project timeline?
+                <span class="faq-item__icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-item__answer" role="region"><p>Project timelines vary by scope. A brand identity project typically takes 6–8 weeks, while a full website redesign ranges from 8–14 weeks. We'll provide a detailed timeline during our initial discovery call.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-item__question" aria-expanded="false">
+                How much does a project cost?
+                <span class="faq-item__icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-item__answer" role="region"><p>Our projects are tailored to each client's needs. Brand identity packages start at $8,000, web design projects from $12,000, and comprehensive campaigns from $15,000. Contact us for a custom quote based on your specific requirements.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-item__question" aria-expanded="false">
+                Do you work with clients remotely?
+                <span class="faq-item__icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-item__answer" role="region"><p>Absolutely. While we're based in Portland, over 60% of our clients are remote. We use video calls, collaborative design tools, and project management platforms to ensure seamless communication regardless of location.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-item__question" aria-expanded="false">
+                What industries do you specialize in?
+                <span class="faq-item__icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-item__answer" role="region"><p>We've worked across technology, healthcare, finance, consumer goods, and nonprofit sectors. Our strategic approach adapts to any industry — what matters most is understanding your audience and business goals.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-item__question" aria-expanded="false">
+                What does your onboarding process look like?
+                <span class="faq-item__icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-item__answer" role="region"><p>After an initial consultation, we send a project proposal with scope, timeline, and investment. Once approved, we schedule a kickoff workshop to align on goals, gather assets, and establish communication channels. You'll have a dedicated project manager throughout.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#home" class="logo" data-page="home" aria-label="Crystal Creative Agency — Home">
+            <i class="fas fa-gem" aria-hidden="true"></i> Crystal Creative
+          </a>
+          <p class="footer__desc">Premium creative solutions powered by clarity, creativity, and futuristic design. We transform ideas into visual masterpieces.</p>
+          <div class="social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Dribbble"><i class="fab fa-dribbble" aria-hidden="true"></i></a>
+            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance"><i class="fab fa-behance" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer__links">
+            <li><button data-page="home">Home</button></li>
+            <li><button data-page="about">About</button></li>
+            <li><button data-page="services">Services</button></li>
+            <li><button data-page="portfolio">Portfolio</button></li>
+            <li><button data-page="contact">Contact</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul class="footer__links">
+            <li><button data-page="services">Brand Identity</button></li>
+            <li><button data-page="services">Web Design</button></li>
+            <li><button data-page="services">Digital Marketing</button></li>
+            <li><button data-page="services">Content Strategy</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer__links">
+            <li><a href="mailto:hello@crystalcreative.agency">hello@crystalcreative.agency</a></li>
+            <li><a href="tel:+15035550142">(503) 555-0142</a></li>
+            <li>2847 Crystal Avenue</li>
+            <li>Portland, OR 97201</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Crystal Creative Agency. All rights reserved.</p>
+        <p>Designed with clarity and purpose.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script>
+    /* ============================================================
+       CRYSTAL CREATIVE AGENCY — Vanilla JavaScript
+       Handles: routing, nav, animations, carousel, form, FAQ
+       ============================================================ */
+
+    (function () {
+      'use strict';
+
+      /* --- DOM References --- */
+      const header = document.getElementById('header');
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('main-nav');
+      const navOverlay = document.getElementById('nav-overlay');
+      const backToTop = document.getElementById('back-to-top');
+      const pages = document.querySelectorAll('.page');
+      const navLinks = document.querySelectorAll('[data-page]');
+      const fadeElements = document.querySelectorAll('.fade-in');
+      const parallaxLayers = document.querySelectorAll('[data-parallax]');
+      const contactForm = document.getElementById('contact-form');
+      const faqItems = document.querySelectorAll('.faq-item');
+
+      /* --- Page Router (hash-based SPA navigation) --- */
+      function navigateTo(pageName) {
+        const target = pageName || 'home';
+
+        // Show/hide page sections
+        pages.forEach(function (page) {
+          page.classList.toggle('page--active', page.dataset.page === target);
+        });
+
+        // Update active nav link
+        document.querySelectorAll('.nav__link').forEach(function (link) {
+          link.classList.toggle('nav__link--active', link.dataset.page === target);
+        });
+
+        // Update URL hash without jumping
+        history.replaceState(null, '', '#' + target);
+
+        // Close mobile menu
+        closeMobileNav();
+
+        // Scroll to top smoothly
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Re-observe fade-in elements on new page
+        setTimeout(observeFadeIns, 100);
+      }
+
+      // Handle all navigation clicks
+      navLinks.forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          navigateTo(el.dataset.page);
+        });
+      });
+
+      // Load page from hash on initial load
+      function initRouter() {
+        const hash = window.location.hash.replace('#', '');
+        const validPages = ['home', 'about', 'services', 'portfolio', 'contact'];
+        navigateTo(validPages.includes(hash) ? hash : 'home');
+      }
+
+      window.addEventListener('hashchange', function () {
+        const hash = window.location.hash.replace('#', '');
+        if (hash) navigateTo(hash);
+      });
+
+      /* --- Mobile Hamburger Menu --- */
+      function openMobileNav() {
+        hamburger.classList.add('hamburger--open');
+        nav.classList.add('nav--open');
+        navOverlay.classList.add('nav-overlay--visible');
+        hamburger.setAttribute('aria-expanded', 'true');
+        navOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileNav() {
+        hamburger.classList.remove('hamburger--open');
+        nav.classList.remove('nav--open');
+        navOverlay.classList.remove('nav-overlay--visible');
+        hamburger.setAttribute('aria-expanded', 'false');
+        navOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      hamburger.addEventListener('click', function () {
+        nav.classList.contains('nav--open') ? closeMobileNav() : openMobileNav();
+      });
+      navOverlay.addEventListener('click', closeMobileNav);
+
+      /* --- Header Scroll Effect --- */
+      function onScroll() {
+        const scrollY = window.scrollY;
+
+        // Header shadow on scroll
+        header.classList.toggle('header--scrolled', scrollY > 50);
+
+        // Back to top button visibility
+        backToTop.classList.toggle('back-to-top--visible', scrollY > 400);
+
+        // Parallax depth-based scrolling
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          parallaxLayers.forEach(function (layer) {
+            const speed = parseFloat(layer.dataset.parallax) || 0.2;
+            layer.style.transform = 'translateY(' + (scrollY * speed) + 'px)';
+          });
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* --- Scroll-triggered Fade-in Animations (Intersection Observer) --- */
+      let fadeObserver;
+
+      function observeFadeIns() {
+        if (fadeObserver) fadeObserver.disconnect();
+
+        fadeObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('fade-in--visible');
+              fadeObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        // Only observe fade elements in the active page
+        const activePage = document.querySelector('.page--active');
+        if (activePage) {
+          activePage.querySelectorAll('.fade-in').forEach(function (el) {
+            el.classList.remove('fade-in--visible');
+            fadeObserver.observe(el);
+          });
+        }
+      }
+
+      /* --- Testimonial Carousel --- */
+      const track = document.getElementById('carousel-track');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      const dotsContainer = document.getElementById('carousel-dots');
+      let currentSlide = 0;
+      let slideCount = 0;
+      let autoplayInterval;
+
+      function initCarousel() {
+        if (!track) return;
+        const slides = track.querySelectorAll('.carousel__slide');
+        slideCount = slides.length;
+
+        // Build dot indicators
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < slideCount; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'carousel__dot' + (i === 0 ? ' carousel__dot--active' : '');
+          dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+          dot.setAttribute('role', 'tab');
+          dot.addEventListener('click', function () { goToSlide(i); });
+          dotsContainer.appendChild(dot);
+        }
+
+        function goToSlide(index) {
+          currentSlide = (index + slideCount) % slideCount;
+          track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+          dotsContainer.querySelectorAll('.carousel__dot').forEach(function (d, i) {
+            d.classList.toggle('carousel__dot--active', i === currentSlide);
+          });
+        }
+
+        prevBtn.addEventListener('click', function () { goToSlide(currentSlide - 1); resetAutoplay(); });
+        nextBtn.addEventListener('click', function () { goToSlide(currentSlide + 1); resetAutoplay(); });
+
+        function resetAutoplay() {
+          clearInterval(autoplayInterval);
+          autoplayInterval = setInterval(function () { goToSlide(currentSlide + 1); }, 6000);
+        }
+
+        resetAutoplay();
+      }
+
+      /* --- FAQ Accordion --- */
+      faqItems.forEach(function (item) {
+        const question = item.querySelector('.faq-item__question');
+        question.addEventListener('click', function () {
+          const isOpen = item.classList.contains('faq-item--open');
+
+          // Close all other items (single-open accordion)
+          faqItems.forEach(function (other) {
+            other.classList.remove('faq-item--open');
+            other.querySelector('.faq-item__question').setAttribute('aria-expanded', 'false');
+          });
+
+          // Toggle current item
+          if (!isOpen) {
+            item.classList.add('faq-item--open');
+            question.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      /* --- Contact Form Validation --- */
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          let isValid = true;
+
+          const name = document.getElementById('name');
+          const email = document.getElementById('email');
+          const message = document.getElementById('message');
+          const successMsg = document.getElementById('form-success');
+
+          // Reset previous errors
+          successMsg.classList.remove('form-success--visible');
+          [name, email, message].forEach(function (field) {
+            field.classList.remove('error');
+            document.getElementById(field.id + '-error').classList.remove('form-error--visible');
+          });
+
+          // Validate name
+          if (!name.value.trim()) {
+            showError(name, 'name-error');
+            isValid = false;
+          }
+
+          // Validate email
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(email.value.trim())) {
+            showError(email, 'email-error');
+            isValid = false;
+          }
+
+          // Validate message (min 10 chars)
+          if (message.value.trim().length < 10) {
+            showError(message, 'message-error');
+            isValid = false;
+          }
+
+          if (isValid) {
+            successMsg.classList.add('form-success--visible');
+            contactForm.reset();
+            successMsg.focus();
+          }
+        });
+
+        // Clear error on input
+        contactForm.querySelectorAll('input, textarea').forEach(function (field) {
+          field.addEventListener('input', function () {
+            field.classList.remove('error');
+            var errEl = document.getElementById(field.id + '-error');
+            if (errEl) errEl.classList.remove('form-error--visible');
+          });
+        });
+      }
+
+      function showError(field, errorId) {
+        field.classList.add('error');
+        document.getElementById(errorId).classList.add('form-error--visible');
+        field.focus();
+      }
+
+      /* --- Initialize Everything --- */
+      document.addEventListener('DOMContentLoaded', function () {
+        initRouter();
+        initCarousel();
+        observeFadeIns();
+        onScroll();
+      });
+
+    })();
+  </script>
+</body>
+</html>
